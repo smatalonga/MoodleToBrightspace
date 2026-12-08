@@ -3,7 +3,7 @@ import html
 import re
 import xml.etree.ElementTree as ET
 
-name = "Week1.ModuleDescriptorIRAT"
+name = "UnitTesting"
 
 def clean_html(raw):
     if not raw:
@@ -33,7 +33,7 @@ with open(outputName, "w", newline="", encoding="utf-8") as f:
         if qtype == "truefalse":
             writer.writerow(["NewQuestion", "TF"])
             writer.writerow(["QuestionText", qtext])
-            for ans in q.findall("answer"):
+            for ans in q.findall("answers/answer"):
                 val = clean_html(ans.find("text").text).upper()
                 score = "100" if float(ans.get("fraction", "0")) > 0 else "0"
                 writer.writerow([val, score])
@@ -42,7 +42,7 @@ with open(outputName, "w", newline="", encoding="utf-8") as f:
             is_single = single is not None and single.text.strip().lower() == "true"
             writer.writerow(["NewQuestion", "MC" if is_single else "MS"])
             writer.writerow(["QuestionText", qtext])
-            for ans in q.findall("answer"):
+            for ans in q.findall("answers/answer"):
                 atext = clean_html(ans.find("text").text)
                 frac = float(ans.get("fraction", "0"))
                 if is_single:
